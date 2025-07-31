@@ -8,45 +8,53 @@ import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
-import { ShoppingCart, Clock, Info } from "lucide-react"
-
-const menuItems = [
-  {
-    id: 1,
-    name: "GOBI CHILLI",
-    price: 40,
-    image: "/placeholder.svg?height=200&width=200",
-    category: "Vegetarian",
-    defaultMeal: "lunch",
-  },
-  {
-    id: 2,
-    name: "CHICKEN GRAVY",
-    price: 80,
-    image: "/placeholder.svg?height=200&width=200",
-    category: "Non-Vegetarian",
-    defaultMeal: "lunch",
-  },
-  {
-    id: 3,
-    name: "MUSHROOM MANCHURIAN",
-    price: 60,
-    image: "/placeholder.svg?height=200&width=200",
-    category: "Vegetarian",
-    defaultMeal: "dinner",
-  },
-  {
-    id: 4,
-    name: "OMELETTE",
-    price: 10,
-    image: "/placeholder.svg?height=200&width=200",
-    category: "Vegetarian",
-    defaultMeal: "breakfast",
-  },
-]
+import { ShoppingCart, Clock, Info, Filter } from "lucide-react"
 
 export default function FoodMenuPage() {
+  const [filter, setFilter] = useState<"all" | "vegetarian" | "non-vegetarian">("all")
   const [selectedItems, setSelectedItems] = useState<{ [key: number]: { date: string; meal: string } }>({})
+
+  const menuItems = [
+    {
+      id: 1,
+      name: "GOBI CHILLI",
+      price: 40,
+      image: "/placeholder.svg?height=200&width=200",
+      category: "Vegetarian",
+      defaultMeal: "lunch",
+    },
+    {
+      id: 2,
+      name: "CHICKEN GRAVY",
+      price: 80,
+      image: "/placeholder.svg?height=200&width=200",
+      category: "Non-Vegetarian",
+      defaultMeal: "lunch",
+    },
+    {
+      id: 3,
+      name: "MUSHROOM MANCHURIAN",
+      price: 60,
+      image: "/placeholder.svg?height=200&width=200",
+      category: "Vegetarian",
+      defaultMeal: "dinner",
+    },
+    {
+      id: 4,
+      name: "OMELETTE",
+      price: 10,
+      image: "/placeholder.svg?height=200&width=200",
+      category: "Vegetarian",
+      defaultMeal: "breakfast",
+    },
+  ]
+
+  const filteredItems = menuItems.filter((item) => {
+    if (filter === "all") return true
+    if (filter === "vegetarian") return item.category === "Vegetarian"
+    if (filter === "non-vegetarian") return item.category === "Non-Vegetarian"
+    return true
+  })
 
   const handleAddItem = (itemId: number) => {
     setSelectedItems((prev) => ({
@@ -83,6 +91,33 @@ export default function FoodMenuPage() {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-4">Food Menu</h1>
+
+        {/* Filter Buttons */}
+        <div className="flex flex-wrap gap-3 mb-6">
+          <Button
+            variant={filter === "all" ? "default" : "outline"}
+            onClick={() => setFilter("all")}
+            className="flex items-center gap-2"
+          >
+            <Filter className="w-4 h-4" />
+            All Items ({menuItems.length})
+          </Button>
+          <Button
+            variant={filter === "vegetarian" ? "default" : "outline"}
+            onClick={() => setFilter("vegetarian")}
+            className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white"
+          >
+            🥬 Vegetarian ({menuItems.filter((item) => item.category === "Vegetarian").length})
+          </Button>
+          <Button
+            variant={filter === "non-vegetarian" ? "default" : "outline"}
+            onClick={() => setFilter("non-vegetarian")}
+            className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white"
+          >
+            🍖 Non-Vegetarian ({menuItems.filter((item) => item.category === "Non-Vegetarian").length})
+          </Button>
+        </div>
+
         <div className="glass-card rounded-xl p-4">
           <div className="flex items-center gap-2 text-blue-600 mb-2">
             <Info className="w-5 h-5" />
@@ -96,7 +131,7 @@ export default function FoodMenuPage() {
 
       {/* Menu Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {menuItems.map((item) => (
+        {filteredItems.map((item) => (
           <Card key={item.id} className="border-0 glass-card overflow-hidden">
             <CardHeader className="pb-4">
               <div className="relative w-full h-48 rounded-xl overflow-hidden mb-4">
@@ -166,6 +201,14 @@ export default function FoodMenuPage() {
           </Card>
         ))}
       </div>
+
+      {/* No items message */}
+      {filteredItems.length === 0 && (
+        <div className="text-center py-12">
+          <div className="text-gray-400 text-lg mb-2">No items found</div>
+          <p className="text-gray-500">Try adjusting your filter selection</p>
+        </div>
+      )}
 
       {/* Order Summary */}
       {Object.keys(selectedItems).length > 0 && (

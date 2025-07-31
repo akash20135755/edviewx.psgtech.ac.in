@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { User, UtensilsCrossed, QrCode, Building, ChefHat, GraduationCap, ArrowRight } from "lucide-react"
+import { User, UtensilsCrossed, QrCode, Building, ChefHat, ArrowRight } from "lucide-react"
 
 const features = [
   {
@@ -41,14 +41,6 @@ const features = [
     href: "/mess-details",
     color: "from-orange-500 to-orange-600",
     bgColor: "from-orange-50 to-orange-100",
-  },
-  {
-    name: "Academic Portal",
-    description: "Access your courses, grades, attendance, and academic resources.",
-    icon: GraduationCap,
-    href: "/academic",
-    color: "from-red-500 to-red-600",
-    bgColor: "from-red-50 to-red-100",
   },
 ]
 
